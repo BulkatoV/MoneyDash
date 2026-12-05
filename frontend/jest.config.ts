@@ -21,7 +21,7 @@ const config: Config = {
   },
   setupFiles: ['<rootDir>/src/setupTests.ts'],
   setupFilesAfterEnv: ['@testing-library/jest-dom'],
-  collectCoverageFrom: ['{src,server}/**/*.{ts,tsx}', '!src/setupTests.ts', '!**/*.test.{ts,tsx}']
+  collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/setupTests.ts', '!**/*.test.{ts,tsx}']
 }
 
 export default config

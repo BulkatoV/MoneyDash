@@ -1,5 +1,3 @@
-import { Link } from 'react-router'
-
 import { CsvUploadForm } from '../components/CsvUploadForm'
 
 import type { JSX } from 'react'
@@ -9,13 +7,12 @@ export function ImportPage(): JSX.Element {
     <>
       <div className="page-title">
         <h1>Импорт операций</h1>
-        <p>Здесь можно выбрать CSV с доходами и расходами или посмотреть дашборд на примере.</p>
+        <p>Загрузите CSV с доходами и расходами, чтобы открыть сводку.</p>
       </div>
       <div className="import-grid">
         <section className="panel" aria-labelledby="import-title">
-          <h2 id="import-title">Выбор файла</h2>
+          <h2 id="import-title">Загрузка файла</h2>
           <CsvUploadForm />
-          <Link className="action" to="/dashboard/demo">Открыть демо-дашборд</Link>
         </section>
         <aside className="panel format" aria-labelledby="format-title">
           <h2 id="format-title">Формат CSV</h2>

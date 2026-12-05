@@ -11,6 +11,7 @@ export const routes: RouteObject[] = [
     element: <AppLayout />,
     children: [
       { index: true, element: <ImportPage /> },
+      { path: 'dashboard', element: <DashboardPage /> },
       { path: 'dashboard/:importId', element: <DashboardPage /> },
       { path: '*', element: <NotFoundPage /> }
     ]

@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router'
 
 import { StatusMessage } from './StatusMessage'
 
-import type { AnalyticsFilters } from '../types/analytics'
+import type { AnalyticsFilters } from '@moneydash/shared'
 import type { FormEvent, JSX } from 'react'
 
 interface DashboardFiltersProps {
@@ -48,8 +48,8 @@ export function DashboardFilters({ filters, categories }: DashboardFiltersProps)
 
   return (
     <form className="filters" key={query.toString()} onSubmit={applyFilters} onReset={resetFilters}>
-      <label>Дата начала<input name="from" type="date" defaultValue={filters.from} /></label>
-      <label>Дата окончания<input name="to" type="date" defaultValue={filters.to} /></label>
+      <label>Дата начала<input name="from" type="date" defaultValue={filters.from} aria-invalid={error} /></label>
+      <label>Дата окончания<input name="to" type="date" defaultValue={filters.to} aria-invalid={error} /></label>
       <label>Категория
         <select name="category" defaultValue={filters.category}>
           <option value="">Все категории</option>

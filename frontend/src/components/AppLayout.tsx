@@ -13,7 +13,7 @@ export function AppLayout(): JSX.Element {
           </Link>
           <nav aria-label="Основная навигация">
             <NavLink to="/" end>Импорт</NavLink>
-            <NavLink to="/dashboard/demo">Дашборд</NavLink>
+            <NavLink to="/dashboard">Дашборд</NavLink>
           </nav>
         </div>
       </header>

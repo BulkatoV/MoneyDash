@@ -25,6 +25,20 @@ test('показывает столбцы и подсказки', () => {
   expect(plot.querySelector('rect title')).toHaveTextContent('Январь · Расходы: 7')
 })
 
+test('прореживает подписи длинного ряда и сохраняет точки с подсказками', () => {
+  const months = Array.from({ length: 24 }, (_, index) => `Месяц ${index + 1}`)
+  const income = { label: 'Доходы', values: months.map((_, index) => index + 1) }
+
+  render(<Chart title="Динамика за два года" labels={months} series={[income]} maxXAxisLabels={5} />)
+
+  const plot = screen.getByRole('img', { name: 'Динамика за два года' })
+  const axisLabels = [...plot.querySelectorAll('text[text-anchor="middle"]')].map(label => label.textContent)
+
+  expect(axisLabels).toEqual(['Месяц 1', 'Месяц 6', 'Месяц 11', 'Месяц 16', 'Месяц 24'])
+  expect(plot.querySelectorAll('circle')).toHaveLength(24)
+  expect(plot.querySelectorAll('circle title')[1]).toHaveTextContent('Месяц 2 · Доходы: 2')
+})
+
 test('показывает пустое состояние', () => {
   render(<Chart title="Расходы" labels={[]} series={[]} />)
   expect(screen.getByText('Нет данных для отображения')).toBeInTheDocument()
