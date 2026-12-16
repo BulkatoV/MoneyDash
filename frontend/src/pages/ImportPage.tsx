@@ -1,0 +1,30 @@
+import { CsvUploadForm } from '../components/CsvUploadForm'
+
+import type { JSX } from 'react'
+
+export function ImportPage(): JSX.Element {
+  return (
+    <>
+      <div className="page-title">
+        <h1>Импорт операций</h1>
+        <p>Загрузите CSV с доходами и расходами, чтобы открыть сводку.</p>
+      </div>
+      <div className="import-grid">
+        <section className="panel" aria-labelledby="import-title">
+          <h2 id="import-title">Загрузка файла</h2>
+          <CsvUploadForm />
+        </section>
+        <aside className="panel format" aria-labelledby="format-title">
+          <h2 id="format-title">Формат CSV</h2>
+          <dl>
+            <div><dt><code>date</code></dt><dd>Дата в формате YYYY-MM-DD</dd></div>
+            <div><dt><code>type</code></dt><dd>Доход (income) или расход (expense)</dd></div>
+            <div><dt><code>category</code></dt><dd>Категория операции</dd></div>
+            <div><dt><code>amount</code></dt><dd>Положительная сумма в рублях</dd></div>
+            <div><dt><code>description</code></dt><dd>Описание по желанию</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </>
+  )
+}
